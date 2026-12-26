@@ -7,3 +7,8 @@
 /* In the light theme these panels sit on the page surface, not a dark card. */
 :global(html[data-theme="light"]) .assumptions,
 :global(html[data-theme="light"]) .verdict{background:transparent;color:var(--text-primary);border-color:var(--line)}
+:global(html[data-theme="light"]) .workspace table th{background:var(--surface2);color:var(--text-primary)}
+:global(html[data-theme="light"]) .workspace table tbody tr:hover td{background:var(--surface2);color:var(--text-primary)}
+:global(html[data-theme="light"]) .heatmap td{background:var(--surface2);color:var(--text-primary)}
+:global(html[data-theme="light"]) .heatmap td.stress{background:#f3e5df;color:#722d23}
+:global(html[data-theme="light"]) .ribbon,:global(html[data-theme="light"]) .reportPages span{color:var(--project-accent)}

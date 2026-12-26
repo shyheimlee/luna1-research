@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight, type LucideIcon, Building2, Cloud, ChartColumn, BookOpen, Leaf, Calculator, ChartSpline } from 'lucide-react';
 import { professionalCaseStudies, caseStudyHref } from '@/data/professional-case-studies';
 import { leeHref } from '@/lib/lee-data-center';
+import { DecisionLab } from '@/components/decision-lab';
 import styles from './directory.module.css';
 
 export const metadata = { title: 'Projects', description: 'Explore Shy Lee’s financial models, cloud applications and equity research.', alternates: { canonical: '/applied-projects' } };
@@ -19,13 +20,14 @@ const projects: Project[] = [
 
 export default function Projects() {
   return <article className={styles.directory}>
-    <header><h1>Projects</h1><Link href="/applied-projects/hiring-manager-guide">Hiring Manager Guide</Link></header>
+    <header><h1>Projects</h1><Link href="#decision-lab">Decision Lab · Share feedback ↓</Link><Link href="/applied-projects/hiring-manager-guide">Hiring Manager Guide</Link></header>
     <ul aria-label="Projects">{projects.map(({title, detail, icon: Icon, href}) => {
       const contents = <><Icon size={21} strokeWidth={1.6} aria-hidden/><strong>{title}</strong><span>{detail}</span></>;
       return <li key={title}>{href
         ? <Link href={href} aria-label={title}>{contents}<ChevronRight size={18} aria-hidden/></Link>
         : <div>{contents}<small>Pending</small></div>}</li>;
     })}</ul>
+    <DecisionLab />
     <section id="professional-case-studies">
       <small>Case studies</small>
       <h2>Three perspectives. A shared analytical discipline.</h2>

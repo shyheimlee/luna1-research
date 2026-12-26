@@ -13,6 +13,22 @@
 
 .app{color-scheme:light}
 :global(body):has(.app) main{background:#fcfbf8;display:flow-root}
+/* Keep the standalone analytics workspace in sync with the selected site theme. */
+:global(html[data-theme="dark"] body):has(.app) main{background:var(--bg-main)}
+:global(html[data-theme="dark"]) .app{color-scheme:dark;--cs-bg:#101419;--cs-panel:#191f25;--cs-border:#3d454d;--cs-muted:#c0c6c9;--cs-gold:#dfc495;color:#f1ede4}
+:global(html[data-theme="dark"]) .app h1,:global(html[data-theme="dark"]) .app h2,:global(html[data-theme="dark"]) .app h3,:global(html[data-theme="dark"]) .app h4,:global(html[data-theme="dark"]) .wordmark strong,:global(html[data-theme="dark"]) .table tbody th,:global(html[data-theme="dark"]) .table td{color:#f1ede4}
+:global(html[data-theme="dark"]) .app button,:global(html[data-theme="dark"]) .app select,:global(html[data-theme="dark"]) .app input{background:#20272d;color:#f1ede4;border-color:var(--cs-border)}
+:global(html[data-theme="dark"]) .app button:hover{background:#303a42}
+:global(html[data-theme="dark"]) .masthead,:global(html[data-theme="dark"]) .sidebar,:global(html[data-theme="dark"]) .dataStrip,:global(html[data-theme="dark"]) .notice,:global(html[data-theme="dark"]) .upload,:global(html[data-theme="dark"]) .table thead th{background:var(--cs-bg);color:var(--cs-muted)}
+:global(html[data-theme="dark"]) .accent,:global(html[data-theme="dark"]) .badge,:global(html[data-theme="dark"]) .sidebar nav button[aria-pressed="true"]{background:#302c23;color:var(--cs-gold);border-color:#806e50}
+:global(html[data-theme="dark"]) .accent strong,:global(html[data-theme="dark"]) .dataStrip span:first-child,:global(html[data-theme="dark"]) .bigValue,:global(html[data-theme="dark"]) .upload strong,:global(html[data-theme="dark"]) .chart figcaption strong{color:var(--cs-gold)}
+:global(html[data-theme="dark"]) .sidebar nav button,:global(html[data-theme="dark"]) .scope,:global(html[data-theme="dark"]) .kpi>span,:global(html[data-theme="dark"]) .kpi small,:global(html[data-theme="dark"]) .card ul,:global(html[data-theme="dark"]) .chart figcaption,:global(html[data-theme="dark"]) .legend,:global(html[data-theme="dark"]) .legend span,:global(html[data-theme="dark"]) .bigValue small,:global(html[data-theme="dark"]) .table caption,:global(html[data-theme="dark"]) .table small,:global(html[data-theme="dark"]) .facts dt,:global(html[data-theme="dark"]) .footer{color:var(--cs-muted)!important}
+:global(html[data-theme="dark"]) .chart svg text{fill:var(--cs-muted)}
+:global(html[data-theme="dark"]) .table th,:global(html[data-theme="dark"]) .table td,:global(html[data-theme="dark"]) .facts>div{border-color:var(--cs-border)}
+:global(html[data-theme="dark"]) .track{background:#3d454d}
+:global(html[data-theme="dark"]) .good{color:#9cdbc1!important}
+:global(html[data-theme="dark"]) .warning,:global(html[data-theme="dark"]) .alertRow strong{color:#f0b3a1!important}
+:global(html[data-theme="dark"]) .observations button[aria-pressed="true"]{color:var(--cs-gold)!important}
 @media(prefers-reduced-motion:no-preference){
  .app{animation:enter .38s ease-out}
  @keyframes enter{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
