@@ -15,7 +15,6 @@ const projects: Project[] = [
   { title: 'Cloud FinOps', detail: 'Cost optimization and Power BI', icon: ChartColumn, href: '/recruiter/projects/cloud-finops' },
   { title: 'Nonprofit FP&A', detail: 'Budget and variance dashboard', icon: Calculator, href: '/recruiter/projects/nonprofit-fpa-dashboard' },
   { title: 'Data Centers & Clean Energy', detail: 'Electricity demand and investment', icon: Leaf, href: '/applied-projects/clean-energy' },
-  { title: 'SMA Confluence', detail: 'Simple moving average analysis', icon: ChartSpline },
 ];
 
 const auditSource = {
@@ -30,12 +29,39 @@ const architecture = [
   ['Power BI', 'Executive oversight with links to individual investigations'],
 ] as const;
 
-function AegisPreview() {
-  return <li id="aegis">
+function SmaPreview() {
+  return <li id="sma-confluence">
     <details className={styles.aegis}>
       <summary>
+        <ChartSpline size={21} strokeWidth={1.6} aria-hidden/>
+        <strong>SMA Confluence</strong>
+        <span>Technical research overview</span>
+        <small>Planned — 2027</small>
+        <ChevronDown size={18} aria-hidden/>
+      </summary>
+      <div className={styles.overview}>
+        <p className={styles.category}>Quantitative Research · Historical Price Analysis</p>
+        <h2>Can historical prices and moving averages inform a testable research question?</h2>
+        <p>This planned research project will examine how historical price levels and simple moving averages may be studied together. The investment thesis and exact testing rules remain in development; no strategy, results or investment conclusions are being presented.</p>
+        <h3>Plan of action</h3>
+        <ol>
+          <li><strong>Define the question</strong><span>Develop the thesis, research universe and explicit conditions to test.</span></li>
+          <li><strong>Prepare the data</strong><span>Identify suitable historical sources and document adjustments, coverage and limitations.</span></li>
+          <li><strong>Design the experiment</strong><span>Specify comparisons, evaluation periods and safeguards against hindsight bias.</span></li>
+          <li><strong>Review the evidence</strong><span>Evaluate results and limitations before documenting any conclusions.</span></li>
+        </ol>
+        <p>Planned for 2027. No historical backtest or performance results are available.</p>
+      </div>
+    </details>
+  </li>;
+}
+
+function NeptunePreview() {
+  return <li id="aegis">
+    <details id="neptune" className={styles.aegis}>
+      <summary>
         <ShieldCheck size={21} strokeWidth={1.6} aria-hidden/>
-        <strong>AEGIS — Financial Integrity &amp; Audit Intelligence</strong>
+        <strong>Financial Integrity &amp; Audit – Project Neptune</strong>
         <span>Technical research overview</span>
         <small>Planned — 2027</small>
         <ChevronDown size={18} aria-hidden/>
@@ -43,7 +69,7 @@ function AegisPreview() {
       <div className={styles.overview}>
         <p className={styles.category}>Financial Systems Engineering · Forensic Analytics · Government Finance</p>
         <h2>Can a shared financial record make discrepancies easier to investigate?</h2>
-        <p>AEGIS will examine how fragmented legacy systems can contribute to unreliable reporting, transaction discrepancies, gaps in audit evidence and weak asset accountability. The study will test whether centralizing records, automating reconciliation and continuously testing controls can help investigators trace exceptions.</p>
+        <p>Project Neptune will examine how fragmented legacy systems can contribute to unreliable reporting, transaction discrepancies, gaps in audit evidence and weak asset accountability. The study will test whether centralizing records, automating reconciliation and continuously testing controls can help investigators trace exceptions.</p>
         <p>Public Department of Defense audits inspired this independent proposal. It has no government affiliation or partnership and will use synthetic data only, with no access to government systems.</p>
         <a href={auditSource.href}>{auditSource.title}</a>
         <figure>
@@ -94,7 +120,7 @@ export default function Projects() {
       return <li key={title}>{href
         ? <Link href={href} aria-label={title}>{contents}<ChevronRight size={18} aria-hidden/></Link>
         : <div>{contents}<small>Pending <ChevronDown size={15} aria-hidden/></small></div>}</li>;
-    })}<AegisPreview/></ul>
+    })}<SmaPreview/><NeptunePreview/></ul>
     <DecisionLab />
     <section id="professional-case-studies">
       <small>Case studies</small>
