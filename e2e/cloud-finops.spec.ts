@@ -3,6 +3,7 @@ test('Cloud FinOps navigation, forecast and scenario controls work independently
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('/applied-projects');
   await page.getByRole('link', { name: 'Cloud FinOps' }).click();
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Enterprise Cloud Cost Optimization & FinOps Dashboard');
   await expect(page.getByText('$1,020,709', { exact: true }).first()).toBeVisible();
   await page.getByLabel('Optimization scenario').selectOption('Baseline');

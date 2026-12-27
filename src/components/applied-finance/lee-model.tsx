@@ -14,7 +14,15 @@ const subscribe=()=>()=>{};
 const client=()=>true,server=()=>false;
 const ratio=(n:number|null)=>n===null?'N/A':`${n.toFixed(2)}x`;
 const tabs=['Investment brief','Operating analysis','Debt & equity','Sensitivity lab','Infrastructure options','Power pricing','Power BI'] as const;
-function download(name:string,content:string,type='application/json'){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function download(name:string,content:string,type='application/json'){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name;
+  link.hidden=true;
+  document.body.appendChild(link);
+  try{link.click();}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),60_000);}
+}
 function Input({label,value,change,scale=1,min=0,max=1e12}:{label:string;value:number;change:(v:number)=>void;scale?:number;min?:number;max?:number}){return <label>{label}<input type='number' min={min} max={max} step='any' value={Number.isFinite(value)?Number((value*scale).toFixed(6)):''} onChange={e=>change(e.target.value===''?NaN:Number(e.target.value)/scale)}/></label>;}
 export function LeeModel(){
 const ready=useSyncExternalStore(subscribe,client,server),[a,setA]=useState(initialExpansionProject),[d,setD]=useState(initialLeeDebt),[tab,setTab]=useState<typeof tabs[number]>('Investment brief');

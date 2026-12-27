@@ -26,7 +26,7 @@ export function FinopsDashboard() {
   const monthly = monthlyLabels.map(month => ({ month, ...summarize(rows.filter(r => r.Month === month)) }));
   const forwardMonths = [...new Set(future.map(r => r.Month))].sort();
   const opportunities = grouped(rows, 'Workload').map(g => ({ ...g, ...summarize(g.rows) })).sort((a, b) => b.savings - a.savings).slice(0, 10);
-  return <div>
+  return <div className={styles.finopsDashboard}>
     <div className={styles.controls} aria-label="Dashboard views">{views.map(name => <button key={name} type="button" aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}</div>
     <div className={styles.fields}>
       <label>Optimization scenario<select value={scenario} onChange={e => setScenario(e.target.value as Scenario)}>{scenarioNames.map(s => <option key={s}>{s}</option>)}</select></label>

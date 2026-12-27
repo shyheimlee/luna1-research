@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 test('Lee formula downloads include current inputs and keep data exports separate', async ({ page }) => {
   await page.goto('/recruiter/projects/lee-data-center');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
   await page.getByText('Edit investment & financing assumptions', { exact: true }).click();
   await page.getByLabel('Equity discount rate (%)', { exact: true }).fill('22');
   for (const kind of ['annual', 'returns']) {
