@@ -30,6 +30,9 @@ test("projects respect dark mode and journal entries reveal their details", asyn
   expect(channels).toBeDefined();
   expect(Math.max(...channels!)).toBeLessThan(100);
   await page.goto("/development-log");
+  if ((page.viewportSize()?.width ?? 0) <= 1050) {
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  }
   const entry = page.locator(".development-directory-entry").first();
   await expect(entry).not.toHaveAttribute("open", "");
   await entry.locator("summary").click();
