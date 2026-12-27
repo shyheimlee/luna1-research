@@ -93,7 +93,7 @@ export default function Projects() {
       const contents = <><Icon size={21} strokeWidth={1.6} aria-hidden/><strong>{title}</strong><span>{detail}</span></>;
       return <li key={title}>{href
         ? <Link href={href} aria-label={title}>{contents}<ChevronRight size={18} aria-hidden/></Link>
-        : <div>{contents}<small>Pending</small></div>}</li>;
+        : <div>{contents}<small>Pending <ChevronDown size={15} aria-hidden/></small></div>}</li>;
     })}<AegisPreview/></ul>
     <DecisionLab />
     <section id="professional-case-studies">

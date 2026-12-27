@@ -10,6 +10,10 @@ test("professional brief exposes evidence and sends feedback through contact", a
   await expect(page.getByRole("link", { name: /Website source/ })).toHaveAttribute("href", "https://github.com/shyheimlee/luna1-research");
   await page.getByRole("link", { name: /Open Decision Lab/ }).click();
   await expect(page).toHaveURL(/\/applied-projects#decision-lab$/);
+  const pending = page.getByRole("list", { name: "Projects" }).getByText("SMA Confluence").locator("..");
+  await expect(pending).toContainText("Pending");
+  await expect(pending.locator("svg")).toHaveCount(2);
+  await expect(pending.locator("a")).toHaveCount(0);
   await page.locator("summary").filter({ hasText: "Infrastructure finance" }).click();
   await expect(page.getByText("How can a data-center investment be assessed beyond headline returns?")).toBeVisible();
   await page.getByRole("button", { name: "Share a decision or feedback" }).click();
